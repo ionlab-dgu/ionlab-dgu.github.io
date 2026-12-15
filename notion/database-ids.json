@@ -1,0 +1,59 @@
+{
+  "databases": {
+    "people": {
+      "title": "사람",
+      "database_id": "437f300c-5967-81eb-a184-d1460e776f65",
+      "data_source_id": "437f300c-5967-8150-b82c-000bcf47e52c"
+    },
+    "papers": {
+      "title": "논문",
+      "database_id": "437f300c-5967-81ce-ba1d-c0e262a4922f",
+      "data_source_id": "437f300c-5967-81f3-8a1c-000b508d8a77"
+    },
+    "orgs": {
+      "title": "기관",
+      "database_id": "437f300c-5967-81ad-ba52-fc3e572d4e74",
+      "data_source_id": "437f300c-5967-814d-a88c-000bfa98d683"
+    },
+    "grants": {
+      "title": "과제",
+      "database_id": "437f300c-5967-8130-9385-fefad6110271",
+      "data_source_id": "437f300c-5967-817e-925f-000b9ac38036"
+    },
+    "milestones": {
+      "title": "이정표",
+      "database_id": "437f300c-5967-81a1-b631-f9b8d0526b8a",
+      "data_source_id": "437f300c-5967-81cb-ae9e-000b5105a9f3"
+    },
+    "topics": {
+      "title": "연구 주제",
+      "database_id": "437f300c-5967-8161-8b0c-d47ed035e7da",
+      "data_source_id": "437f300c-5967-8101-96c1-000ba9decc04"
+    },
+    "courses": {
+      "title": "강의",
+      "database_id": "437f300c-5967-8149-9ac2-c81ab2d0e449",
+      "data_source_id": "437f300c-5967-8100-a0fb-000b9e1a47ea"
+    },
+    "ip": {
+      "title": "지식재산",
+      "database_id": "437f300c-5967-816b-ae98-ff3f6ece7978",
+      "data_source_id": "437f300c-5967-8165-95b0-000b56ed9a9a"
+    },
+    "albums": {
+      "title": "앨범",
+      "database_id": "437f300c-5967-8143-9ba9-e404253d9469",
+      "data_source_id": "437f300c-5967-8117-8555-000b00982142"
+    },
+    "venues": {
+      "title": "학회·저널",
+      "database_id": "437f300c-5967-8118-a406-f9a31a9de29f",
+      "data_source_id": "437f300c-5967-8170-8164-000b30832c10"
+    },
+    "pages": {
+      "title": "고정 페이지",
+      "database_id": "437f300c-5967-81a6-92c6-f0a6ba26d3ac",
+      "data_source_id": "437f300c-5967-81d3-b2ed-000b0e5687e9"
+    }
+  }
+}
