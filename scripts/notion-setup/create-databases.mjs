@@ -276,7 +276,12 @@ async function createViews() {
   for (const db of databases.filter((d) => !d.noCommon)) {
     const { database_id, data_source_id } = ids.databases[db.key];
     const listed = await api(() => notion.views.list({ database_id }));
-    const have = new Set((listed.results ?? []).map((v) => v.name));
+    // views.list는 ID만 돌려주므로 이름은 retrieve로 확인한다.
+    const have = new Set();
+    for (const { id } of listed.results ?? []) {
+      const full = await api(() => notion.views.retrieve({ view_id: id }));
+      have.add(full.name);
+    }
     for (const v of views) {
       if (have.has(v.name)) {
         console.log(`= 보기 ${db.title}/${v.name}: 이미 있음`);
