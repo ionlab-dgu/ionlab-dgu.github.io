@@ -6,7 +6,7 @@
 
 import { readFileSync } from 'node:fs';
 import { Client } from '@notionhq/client';
-import { databases, relations } from '../../notion/schema.mjs';
+import { databases, relations, views } from '../../notion/schema.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 try {
@@ -86,8 +86,25 @@ for (const r of relations) {
   }
 }
 
+// 보기: 학회·저널을 뺀 DB마다 schema.mjs의 보기가 정확히 1개씩 있어야 한다 (중복 포함 검출).
+for (const db of databases.filter((d) => !d.noCommon)) {
+  const entry = ids[db.key];
+  if (!entry) continue;
+  await sleep(380);
+  const listed = await notion.views.list({ database_id: entry.database_id });
+  const names = [];
+  for (const { id } of listed.results ?? []) {
+    await sleep(380);
+    names.push((await notion.views.retrieve({ view_id: id })).name);
+  }
+  for (const v of views) {
+    const n = names.filter((x) => x === v.name).length;
+    if (n !== 1) bad(`${db.title}: 보기 "${v.name}" ${n}개 (기대 1개)`);
+  }
+}
+
 const relCount = relations.length;
-console.log(`데이터베이스 ${Object.keys(actual).length}/${databases.length}개, relation ${relCount}개 확인`);
+console.log(`데이터베이스 ${Object.keys(actual).length}/${databases.length}개, relation ${relCount}개, 보기 ${databases.filter((d) => !d.noCommon).length * views.length}개 확인`);
 if (problems.length) {
   console.log(`\n불일치 ${problems.length}건:`);
   for (const p of problems) console.log(`  - ${p}`);
